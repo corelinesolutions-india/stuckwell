@@ -251,3 +251,12 @@ th{background:var(--liner-light);font-weight:600}
 }
 .sheet-nav{max-width:420px;margin-left:auto;margin-right:auto}
 .example-flag{top:3px;right:3px;font-size:.8rem}
+
+@media (max-width:759px){
+  main#main{padding-top:14px}
+  .sentence{grid-template-columns:1fr}
+  .sentence select{padding-right:40px}
+}
+@media (max-width:359px){
+  .sentence select{font-size:.8125rem;padding-right:28px}
+}

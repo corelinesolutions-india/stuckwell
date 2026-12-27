@@ -447,6 +447,16 @@
   function loadScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
+  function looksLikeHeader(rows) {
+    if (rows.length < 2) return false;
+    var words = /^(name|names|full name|first name|last name|first|last|surname|address|address 1|address 2|address line 1|address line 2|street|city|town|state|province|zip|zip code|postcode|postal code|country|company|organisation|organization|email|phone|title|label|id)$/i;
+    var first = rows[0].map(function (c) { return String(c == null ? "" : c).trim(); });
+    if (first.some(function (c) { return words.test(c); })) return true;
+    var laterHasDigit = rows.slice(1).some(function (r) { return r.some(function (c) { return /\d/.test(String(c)); }); });
+    var firstHasDigit = first.some(function (c) { return /\d/.test(c); });
+    var firstFilled = first.filter(Boolean).length;
+    return laterHasDigit && !firstHasDigit && firstFilled >= 2;
+  }
   function openCsv(text) {
     var go = window.Papa ? Promise.resolve() : loadScript("/papaparse.js");
     go.then(function () {
@@ -465,6 +475,7 @@
         inp.addEventListener("change", applyCsv);
       }
       csvPanel.hidden = false;
+      $("#csv-header").checked = looksLikeHeader(rows);
       applyCsv();
     }).catch(function () { showNotice("err", "The CSV reader didn't load. Check your connection and try again."); });
   }
@@ -705,7 +716,7 @@
       download(bytes, "stuckwell-" + s.id.toLowerCase() + "-labels.pdf", "application/pdf");
       track("PDF downloaded");
       lsSet("stuckwell.downloaded", true); enableOffline();
-      state.lastPrinted = { sheet: s.id, positions: C.printedPositions(s, model.pagesPlaced), pages: model.pages.length };
+      state.lastPrinted = { sheet: s.id, start: state.start, positions: C.printedPositions(s, model.pagesPlaced), pages: model.pages.length };
       showAfter();
     }).catch(function () { showNotice("err", "The PDF couldn't be made. Reload the page and try again."); })
       .then(function () { busy = false; [dlBtn, dlBtn2].forEach(function (b) { if (b) b.textContent = "Download PDF"; }); });
@@ -726,7 +737,11 @@
       var s = C.byId[lp.sheet];
       var before = (state.used[s.id] || []).slice();
       var used = before.slice();
+      // labels before the chosen start were already used on this sheet
+      var startAt = Math.max(1, Math.min(s.per, lp.start || 1));
+      for (var pre = 1; pre < startAt; pre++) if (used.indexOf(pre) < 0) used.push(pre);
       lp.positions.forEach(function (p) { if (used.indexOf(p) < 0) used.push(p); });
+      used.sort(function (a, b) { return a - b; });
       // if everything on the sheet is used, the next sheet is fresh
       if (used.length >= s.per) used = [];
       state.used[s.id] = used;
