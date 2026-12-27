@@ -4,8 +4,8 @@
   "description": "Print labels that line up. Paste your list, choose your sheet and download a PDF.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#A9DCE3",
-  "theme_color": "#A9DCE3",
+  "background_color": "#221A33",
+  "theme_color": "#221A33",
   "icons": [
     {
       "src": "/favicon.svg",

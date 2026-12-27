@@ -43,7 +43,8 @@
   var sheetBox = $("#sheet-box"), sheetFrame = $("#sheet-frame");
   var pageLabel = $("#page-label"), prevBtn = $("#prev-page"), nextBtn = $("#next-page");
   var dlBtn = $("#download"), dlBtn2 = $("#download-2"), stickyCount = $("#sticky-count");
-  var alignBtn = $("#align-test"), wordBtn = $("#word");
+  var alignBtn = $("#align-test"), wordBtn = $("#word"), printBtn = $("#print-btn");
+  var sheetThumb = $("#sheet-thumb"), startStrip = $("#start-strip"), alignSeg = $("#align-seg"), sheetHint = $(".sheet-hint");
   var notice = $("#notice"), warnBox = $("#warns");
   var afterBox = $("#after");
   var saveChk = $("#save-list"), deleteSaved = $("#delete-saved");
@@ -245,13 +246,107 @@
     return mctx.measureText(text).width;
   }
 
+  /* ---------- demo part-used presentation & studio controls ---------- */
+  function isDemoPartUsed() {
+    var s = C.byId[state.sheet];
+    if (!s) return false;
+    var used = state.used[s.id] || [];
+    return !!(state.example && !state.demoEnded && !used.length && state.start === 1 && !state.fromShare && s.per >= 6);
+  }
+  function effectiveStart() {
+    if (isDemoPartUsed()) return Math.min(4, C.byId[state.sheet].per);
+    return state.start;
+  }
+  function setBtnLabel(btn, text) {
+    if (!btn) return;
+    var sp = btn.querySelector(".btn-label");
+    if (sp) sp.textContent = text;
+    else btn.textContent = text;
+  }
+  function setDownloadLabels(override) {
+    var txt = override || (state.example ? "Download sample PDF" : "Download PDF");
+    setBtnLabel(dlBtn, txt);
+    setBtnLabel(dlBtn2, txt);
+  }
+  function renderMiniThumb() {
+    if (!sheetThumb) return;
+    var s = C.byId[state.sheet];
+    var cols = Math.min(s.cols, 4);
+    var rows = Math.min(s.rows, 6);
+    sheetThumb.className = "mini-thumb" + (s.circle ? " circle" : "");
+    sheetThumb.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+    sheetThumb.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
+    var html = "";
+    for (var i = 0; i < cols * rows; i++) html += "<i></i>";
+    sheetThumb.innerHTML = html;
+  }
+  function renderStartStrip() {
+    if (!startStrip) return;
+    var s = C.byId[state.sheet];
+    var eff = effectiveStart();
+    startSel.value = String(eff);
+    if (s.per > 30) {
+      startStrip.hidden = true;
+      startSel.classList.remove("vh");
+      return;
+    }
+    startStrip.hidden = false;
+    startSel.classList.add("vh");
+    var used = state.used[s.id] || [];
+    var usedSet = {};
+    used.forEach(function (u) { usedSet[u] = true; });
+    startStrip.innerHTML = "";
+    for (var i = 1; i <= s.per; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "start-cell";
+      btn.textContent = String(i);
+      btn.dataset.pos = String(i);
+      btn.setAttribute("role", "radio");
+      var isAct = i === eff;
+      var isPeeled = !isAct && (usedSet[i] || i < eff);
+      if (isAct) btn.classList.add("active");
+      else if (isPeeled) btn.classList.add("peeled");
+      btn.setAttribute("aria-checked", isAct ? "true" : "false");
+      btn.setAttribute("aria-label", "Start at label " + i + (isPeeled ? " (used)" : ""));
+      startStrip.appendChild(btn);
+    }
+  }
+  function syncAlignSeg() {
+    if (!alignSeg) return;
+    $$("button[data-align]", alignSeg).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.align === state.align ? "true" : "false");
+    });
+  }
+  if (startStrip) {
+    startStrip.addEventListener("click", function (e) {
+      var b = e.target.closest(".start-cell");
+      if (!b) return;
+      state.demoEnded = true;
+      state.start = Number(b.dataset.pos);
+      startSel.value = String(state.start);
+      state.page = 0;
+      update();
+    });
+  }
+  if (alignSeg) {
+    alignSeg.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-align]");
+      if (!b) return;
+      state.align = b.dataset.align;
+      alignSel.value = state.align;
+      saveSettings();
+      update();
+    });
+  }
+
   /* ---------- model ---------- */
   var model = null;
   function buildModel() {
     var s = C.byId[state.sheet];
     var items = state.example ? C.parseList(EXAMPLES[job] || EXAMPLES.address) : currentItems();
     var used = state.used[s.id] || [];
-    var pages = C.place(s, items, state.start, used);
+    var pages = C.place(s, items, effectiveStart(), used);
     var out = { sheet: s, items: items, pages: [], warnings: [], guides: [] };
     pages.forEach(function (pg, pi) {
       var cells = [];
@@ -377,9 +472,18 @@
     renderSheet();
     renderRows();
     renderWarnings();
-    var blocked = state.example || !model.items.length;
-    [dlBtn, dlBtn2].forEach(function (b) { if (b) b.disabled = blocked; });
-    if (wordBtn) wordBtn.disabled = blocked;
+    var blocked = !model.items.length;
+    [dlBtn, dlBtn2, wordBtn, printBtn].forEach(function (b) { if (b) b.disabled = blocked; });
+    if (!busy) setDownloadLabels();
+    listEl.dataset.example = state.example ? "1" : "0";
+    renderMiniThumb();
+    renderStartStrip();
+    syncAlignSeg();
+    if (sheetHint) {
+      sheetHint.textContent = isDemoPartUsed()
+        ? "Labels 1–3 are already peeled on this example. Tap any label to mark it used."
+        : "Tap a label to edit it or mark it as used. Blue liner spots are labels already used.";
+    }
     fitCrop();
   }
 
@@ -418,6 +522,7 @@
   listEl.addEventListener("input", function () {
     if (state.example && listEl.value === (EXAMPLES[job] || EXAMPLES.address)) return;
     state.example = false;
+    state.demoEnded = true;
     state.text = listEl.value;
     state.overrides = {};
     if (csvState) { csvState = null; csvPanel.hidden = true; }
@@ -429,7 +534,7 @@
   $("#paste-btn") && $("#paste-btn").addEventListener("click", function () {
     if (navigator.clipboard && navigator.clipboard.readText) {
       navigator.clipboard.readText().then(function (t) {
-        if (t) { listEl.value = t; state.example = false; state.text = t; state.overrides = {}; if (C.looksTabular(t)) openCsv(t); update(); saveListIfChosen(); }
+        if (t) { listEl.value = t; state.example = false; state.demoEnded = true; state.text = t; state.overrides = {}; if (C.looksTabular(t)) openCsv(t); update(); saveListIfChosen(); }
       }).catch(function () { listEl.focus(); showNotice("", "Paste into the list with Ctrl+V or a long press."); });
     } else { listEl.focus(); showNotice("", "Paste into the list with Ctrl+V or a long press."); }
   });
@@ -489,6 +594,7 @@
     var first = csvState.labels[0] || "";
     $("#csv-preview").textContent = first || "No labels yet";
     state.example = false;
+    state.demoEnded = true;
     state.overrides = {};
     state.text = csvState.labels.join("\n\n");
     listEl.value = state.text;
@@ -500,6 +606,7 @@
 
   /* ---------- selects ---------- */
   sheetSel.addEventListener("change", function () {
+    state.demoEnded = true;
     state.sheet = sheetSel.value;
     state.page = 0;
     fillStartOptions();
@@ -507,7 +614,7 @@
     track("sheet selected");
     update();
   });
-  startSel.addEventListener("change", function () { state.start = Number(startSel.value); state.page = 0; update(); });
+  startSel.addEventListener("change", function () { state.demoEnded = true; state.start = Number(startSel.value); state.page = 0; update(); });
   sizeSel.addEventListener("change", function () { state.size = sizeSel.value; saveSettings(); update(); });
   alignSel.addEventListener("change", function () { state.align = alignSel.value; saveSettings(); update(); });
   prevBtn.addEventListener("click", function () { state.page--; closeEditor(); update(); });
@@ -551,10 +658,13 @@
         if (state.start === n + 1 || state.start > n) { state.start = n; startSel.value = String(n); }
         update();
         showNotice("ok", "Label " + n + " is free again.");
+      } else if (isDemoPartUsed()) {
+        state.demoEnded = true; state.start = n; startSel.value = String(n); update();
       } else if (state.start > 1 && n < state.start) {
         state.start = n; startSel.value = String(n); update();
       }
     } else if (state.example) {
+      if (isDemoPartUsed()) { state.demoEnded = true; update(); }
       showNotice("", "This is example text. Paste your own list to edit labels.");
     }
   });
@@ -699,9 +809,11 @@
   var busy = false;
   function doDownload() {
     if (busy) return;
-    if (state.example || !model.items.length) { showNotice("warn", "Paste your list first. Example text isn't printed."); return; }
+    if (!model.items.length) { showNotice("warn", "Paste your list first so there is something to print."); return; }
     busy = true;
-    [dlBtn, dlBtn2].forEach(function (b) { if (b) b.textContent = "Preparing PDF…"; });
+    var wasSample = !!state.example;
+    var wasDemo = isDemoPartUsed();
+    setDownloadLabels("Preparing PDF…");
     engine().then(function (E) {
       return checkMissing(E).then(function (missing) {
         if (missing.length) {
@@ -713,13 +825,18 @@
     }).then(function (bytes) {
       if (!bytes) return;
       var s = model.sheet;
-      download(bytes, "stuckwell-" + s.id.toLowerCase() + "-labels.pdf", "application/pdf");
-      track("PDF downloaded");
+      var fname = wasSample ? "stuckwell-sample-labels.pdf" : "stuckwell-" + s.id.toLowerCase() + "-labels.pdf";
+      download(bytes, fname, "application/pdf");
+      track(wasSample ? "Sample PDF downloaded" : "PDF downloaded");
       lsSet("stuckwell.downloaded", true); enableOffline();
-      state.lastPrinted = { sheet: s.id, start: state.start, positions: C.printedPositions(s, model.pagesPlaced), pages: model.pages.length };
-      showAfter();
+      if (wasSample) {
+        showNotice("ok", wasDemo ? "Sample PDF downloaded with labels 1–3 left blank. Paste your own list to print yours." : "Sample PDF downloaded. Paste your own list to print yours.");
+      } else {
+        state.lastPrinted = { sheet: s.id, start: state.start, positions: C.printedPositions(s, model.pagesPlaced), pages: model.pages.length };
+        showAfter();
+      }
     }).catch(function () { showNotice("err", "The PDF couldn't be made. Reload the page and try again."); })
-      .then(function () { busy = false; [dlBtn, dlBtn2].forEach(function (b) { if (b) b.textContent = "Download PDF"; }); });
+      .then(function () { busy = false; setDownloadLabels(); });
   }
   [dlBtn, dlBtn2].forEach(function (b) { if (b) b.addEventListener("click", doDownload); });
 
@@ -779,7 +896,8 @@
       return E.buildDocx({ sheet: s, pageW: s.page_w, pageH: s.page_h, pages: pages, guides: !!blank, title: "Stuckwell labels" });
     }).then(function (bytes) {
       var s = model.sheet;
-      download(bytes, "stuckwell-" + s.id.toLowerCase() + (blank ? "-blank-template" : "-labels") + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      var wname = blank ? "stuckwell-" + s.id.toLowerCase() + "-blank-template.docx" : (state.example ? "stuckwell-sample-labels.docx" : "stuckwell-" + s.id.toLowerCase() + "-labels.docx");
+      download(bytes, wname, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
       track("Word downloaded");
       showNotice("ok", "Word file downloaded for " + s.short + ".");
     }).catch(function () { showNotice("err", "The Word file couldn't be made. Reload the page and try again."); });
@@ -871,7 +989,7 @@
     }).join("");
   }
   $("#print-btn") && $("#print-btn").addEventListener("click", function () {
-    if (state.example || !model.items.length) { showNotice("warn", "Paste your list first. Example text isn't printed."); return; }
+    if (!model.items.length) { showNotice("warn", "Paste your list first so there is something to print."); return; }
     buildPrintRoot();
     document.body.classList.add("printing");
     window.print();
@@ -928,7 +1046,7 @@
   }
 
   /* ---------- start ---------- */
-  if (window.matchMedia("(max-width:759px)").matches) { sheetFrame.classList.add("crop"); }
+  /* full sheet visible on mobile by default */
   sheetSel.value = state.sheet;
   sizeSel.value = state.size;
   alignSel.value = state.align;

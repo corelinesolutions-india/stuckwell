@@ -6,6 +6,7 @@
 <title>14 Labels per Sheet A4, 99.1 × 38.1 mm | Stuckwell</title>
 <meta name="description" content="Make 14-per-sheet A4 labels, compatible with Avery® L7163 (99.1 × 38.1 mm), for addresses with a logo or extra lines.">
 <link rel="canonical" href="https://stuckwell.vercel.app/14-labels-per-sheet-a4">
+<meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stuckwell">
@@ -16,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#A9DCE3">
+<meta name="theme-color" content="#221A33">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -34,21 +35,89 @@
 <body class="has-tool">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="3" fill="#A9DCE3" stroke="#456C78"/><path d="M7 7h13l5 5v13H7z" fill="#fff" stroke="#456C78"/><path d="M20 7v5h5" fill="#DDF1F4" stroke="#5B2A9D" stroke-width="1.5"/></svg>Stuckwell</a>
-<nav class="nav" aria-label="Main"><a href="/30-labels-per-sheet">Sheets</a><a href="/return-address-labels">Label types</a><a href="/printer-alignment-test">Alignment test</a><a href="/word-label-template">Word templates</a></nav>
+<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#221A33"/><rect x="4" y="4" width="24" height="24" rx="2.5" fill="#A9DCE3"/><rect x="6.5" y="6.5" width="8.5" height="5.5" rx="1" fill="#8CCBD5"/><rect x="17" y="6.5" width="8.5" height="5.5" rx="1" fill="#8CCBD5"/><path d="M6.5 14h13.5l5.5 5.5v6h-19z" fill="#FCFCFD"/><path d="M20 14v5.5h5.5z" fill="#5B2A9D"/><rect x="9" y="17.5" width="9" height="2" rx="1" fill="#1B1A22"/><rect x="9" y="21" width="12.5" height="1.8" rx="0.9" fill="#5B2A9D"/></svg>Stuckwell</a>
+<nav class="nav" aria-label="Main"><a href="/30-labels-per-sheet" aria-current="page">Sheets</a><a href="/return-address-labels">Label types</a><a href="/printer-alignment-test">Alignment test</a><a href="/word-label-template">Word templates</a></nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</button>
 </div>
 <div class="menu-panel" id="menu-panel"><ul><li><a href="/30-labels-per-sheet">Sheets</a></li><li><a href="/return-address-labels">Label types</a></li><li><a href="/printer-alignment-test">Alignment test</a></li><li><a href="/word-label-template">Word templates</a></li><li><a href="/label-size-finder">Label size finder</a></li><li><a href="/how-we-check-sizes">How we check sizes</a></li><li><a href="/about">About</a></li></ul></div>
 </header>
-<main id="main" class="wrap">
+<main id="main">
+<div class="bench-band"><div class="wrap">
+<section class="tool" id="tool" data-sheet="L7163" data-job="address" aria-label="Label maker">
+<div class="workspace">
+<div class="bench-left">
+<div class="bench-head">
 <h1>14 labels per sheet on A4</h1>
 <p class="lede">99.1 × 38.1 mm labels, 14 to an A4 sheet, compatible with Avery® L7163.</p>
-<section class="tool" id="tool" data-sheet="L7163" data-job="address" aria-label="Label maker">
+</div>
 <div class="notice" id="notice" role="status" hidden></div>
-<p class="sentence"><label for="sheet">I have</label> <select id="sheet" aria-label="Label sheet"></select> <span class="startsel"><label for="start">and I'm starting at</label> <select id="start" aria-label="Starting label"></select></span></p>
-<div class="workspace">
+<div class="list-pane">
+<div class="list-header">
+<div class="pane-title"><h2>Your list</h2><span class="count" id="count" aria-live="polite">Example</span></div>
+<div class="list-tools">
+<button class="tool-link" type="button" id="paste-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste</button>
+<button class="tool-link" type="button" id="csv-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>CSV</button>
+<input class="vh" type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" tabindex="-1" aria-hidden="true">
+<button class="tool-link" type="button" id="fill-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Fill sheet</button>
+</div>
+</div>
+<label class="vh" for="list">Paste your list</label>
+<textarea class="list-input" id="list" spellcheck="false"></textarea>
+<p class="list-help">Leave a blank line between addresses. If every line is its own label, paste one per line.</p>
+<div class="csv-panel" id="csv-panel" hidden>
+<p><strong>Choose the columns for each label</strong></p>
+<div class="csv-cols" id="csv-cols"></div>
+<label class="check"><input type="checkbox" id="csv-header"> First row is a header</label>
+<div class="csv-preview" id="csv-preview" aria-live="polite"></div>
+<button class="btn" type="button" id="csv-done">Done</button>
+</div>
+<div class="save-row"><label class="check"><input type="checkbox" id="save-list"> Save this list on this device</label><button class="tool-link" type="button" id="delete-saved" hidden>Delete saved list</button></div>
+<details class="rows-toggle" id="rows-wrap" hidden><summary>Edit labels one by one</summary><ol class="rows" id="rows"></ol></details>
+<div id="warns" hidden></div>
+</div>
+<div class="studio-controls">
+<div class="ctrl-row">
+<label class="ctrl-label" for="sheet">Sheet</label>
+<div class="sheet-picker-wrap">
+<span class="mini-thumb" id="sheet-thumb" aria-hidden="true"></span>
+<select class="studio-select" id="sheet" aria-label="Label sheet"></select>
+</div>
+</div>
+<div class="ctrl-row ctrl-row-start">
+<label class="ctrl-label" for="start">Start</label>
+<div class="start-control">
+<div class="start-strip" id="start-strip" role="radiogroup" aria-label="Starting label"></div>
+<select class="studio-select start-select-fallback" id="start" aria-label="Starting label"></select>
+</div>
+</div>
+</div>
+<div class="sheet-tools">
+<div class="format-bar">
+<div class="field"><label for="size">Text</label><select class="studio-select compact" id="size"><option value="fit">Fit</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></div>
+<div class="field"><label for="align">Align</label><div class="seg-group" id="align-seg" role="group" aria-label="Text alignment"><button class="seg-btn" type="button" data-align="left" aria-pressed="true" aria-label="Align left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/></svg></button><button class="seg-btn" type="button" data-align="center" aria-pressed="false" aria-label="Align centre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M5 18h14"/></svg></button><button class="seg-btn" type="button" data-align="right" aria-pressed="false" aria-label="Align right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M10 12h10"/><path d="M6 18h14"/></svg></button></div><select class="vh" id="align" tabindex="-1" aria-hidden="true"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></div>
+</div>
+<div class="action-row">
+<button class="btn btn-primary desktop-primary" type="button" id="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="btn-label">Download sample PDF</span></button>
+<button class="btn btn-secondary" type="button" id="print-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print</button>
+<button class="btn btn-secondary" type="button" id="word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Word</button>
+</div>
+<div class="utility-row">
+<button class="btn btn-quiet" type="button" id="align-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/></svg>Alignment test</button>
+<button class="btn btn-quiet" type="button" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy link</button>
+<button class="btn btn-quiet" type="button" id="reset-btn">Reset</button>
+<span class="print-note">Print at 100% or Actual size.</span>
+</div>
+<details class="more"><summary>Printer fix and saved printers</summary>
+<div class="more-grid">
+<p class="list-help">Print the alignment test, hold it against a label sheet, and enter how far the print moved, in mm. Stuckwell shifts the text the other way. Limit ±5 mm.</p>
+<div class="fix-row"><div class="field"><label for="off-x">Moved right (mm)</label><input type="number" id="off-x" step="0.5" min="-5" max="5" value="0"></div><div class="field"><label for="off-y">Moved down (mm)</label><input type="number" id="off-y" step="0.5" min="-5" max="5" value="0"></div></div>
+<p class="list-help" id="off-status" aria-live="polite"></p>
+<div class="fix-row"><div class="field"><label for="fix-name">Name this printer fix</label><input type="text" id="fix-name" placeholder="Home inkjet" maxlength="40"></div><button class="btn btn-secondary" type="button" id="fix-save">Save printer fix</button><div class="field"><label for="fix-pick">Saved printer fixes</label><select id="fix-pick"></select></div></div>
+</div></details>
+<div class="after" id="after" hidden><p id="after-text"></p><div class="row"><button class="btn btn-primary" type="button" id="printed-yes">Yes, it printed</button><button class="btn btn-secondary" type="button" id="printed-no">No, not yet</button><span id="after-next" hidden><button class="btn btn-secondary" type="button" id="undo-printed">Undo</button> <a href="/return-address-labels">Now print return addresses</a></span></div></div>
+</div>
+</div>
 <div class="sheet-pane">
-<div class="pane-title"><h2>Your sheet</h2></div>
 <div class="sheet-frame" id="sheet-frame">
 <div class="sheet" id="sheet-box" role="group" aria-label="Sheet preview"></div>
 <span class="example-flag" id="example-flag">Example</span>
@@ -56,58 +125,27 @@
 <div class="editor" id="editor" hidden role="dialog" aria-label="Edit label">
 <label for="editor-text" id="editor-title">Label text</label>
 <textarea id="editor-text" rows="4"></textarea>
-<div class="row"><button class="btn btn-small btn-primary" type="button" id="editor-save">Save</button><button class="btn btn-small" type="button" id="editor-used">Mark as used</button><button class="btn btn-small" type="button" id="editor-repeat">Repeat</button><button class="btn btn-small" type="button" id="editor-cancel">Cancel</button></div>
+<div class="row"><button class="btn btn-primary" type="button" id="editor-save">Save</button><button class="btn" type="button" id="editor-used">Mark as used</button><button class="btn" type="button" id="editor-repeat">Repeat</button><button class="btn" type="button" id="editor-cancel">Cancel</button></div>
 </div>
 </div>
-<div class="sheet-nav"><button class="btn btn-small" type="button" id="prev-page" aria-label="Previous sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="page-label" aria-live="polite">Sheet 1 of 1</span><button class="btn btn-small" type="button" id="next-page" aria-label="Next sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="btn btn-small" type="button" id="crop-btn" hidden>Show top rows only</button></div>
-<p class="sheet-hint">Tap a label to edit it or mark it as used. Pale dashed spots are labels that are already used.</p>
-</div>
-<div class="list-pane">
-<div class="pane-title"><h2>Your list</h2><span class="count" id="count" aria-live="polite"></span></div>
-<div class="list-tools"><button class="btn btn-small" type="button" id="paste-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste</button><button class="btn btn-small" type="button" id="csv-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>Open CSV</button><input class="vh" type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" tabindex="-1" aria-hidden="true"><button class="btn btn-small" type="button" id="fill-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Fill the sheet with this</button></div>
-<label class="vh" for="list">Paste your list</label>
-<textarea class="list-input" id="list" spellcheck="false"></textarea>
-<p class="list-help">Leave a blank line between addresses. If every line is its own label, just paste one per line.</p>
-<div class="csv-panel" id="csv-panel" hidden>
-<p><strong>Choose the columns for each label</strong></p>
-<div class="csv-cols" id="csv-cols"></div>
-<label class="check"><input type="checkbox" id="csv-header"> First row is a header</label>
-<div class="csv-preview" id="csv-preview" aria-live="polite"></div>
-<button class="btn btn-small" type="button" id="csv-done">Done</button>
-</div>
-<div class="save-row"><label class="check"><input type="checkbox" id="save-list"> Save this list on this device</label><button class="btn btn-small" type="button" id="delete-saved" hidden>Delete saved list</button></div>
-<details class="rows-toggle" id="rows-wrap" hidden><summary>Edit labels one by one</summary><ol class="rows" id="rows"></ol></details>
-<div id="warns" hidden></div>
-</div>
-<div class="sheet-tools">
-<div class="controls">
-<div class="field"><label for="size">Text size</label><select id="size"><option value="fit">Fit</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></div>
-<div class="field"><label for="align">Align</label><select id="align"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></div>
-</div>
-<div class="actions desktop-actions"><button class="btn btn-primary" type="button" id="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</button><button class="btn" type="button" id="align-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print alignment test</button></div>
-<p class="print-note">Print at 100% or Actual size.</p>
-<div class="actions"><button class="btn btn-small" type="button" id="print-btn">Print from browser</button><button class="btn btn-small" type="button" id="word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Download Word</button><button class="btn btn-small" type="button" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy setup link</button><button class="btn btn-small" type="button" id="reset-btn">Reset settings</button></div>
-<details class="more"><summary>Printer fix and saved printers</summary>
-<div class="more-grid">
-<p class="list-help">Print the alignment test, hold it against a label sheet, and enter how far the print moved, in mm. Stuckwell shifts the text the other way. Limit ±5 mm.</p>
-<div class="fix-row"><div class="field"><label for="off-x">Moved right (mm)</label><input type="number" id="off-x" step="0.5" min="-5" max="5" value="0"></div><div class="field"><label for="off-y">Moved down (mm)</label><input type="number" id="off-y" step="0.5" min="-5" max="5" value="0"></div></div>
-<p class="list-help" id="off-status" aria-live="polite"></p>
-<div class="fix-row"><div class="field"><label for="fix-name">Name this printer fix</label><input type="text" id="fix-name" placeholder="Home inkjet" maxlength="40"></div><button class="btn btn-small" type="button" id="fix-save">Save printer fix</button><div class="field"><label for="fix-pick">Saved printer fixes</label><select id="fix-pick"></select></div></div>
-</div></details>
-<div class="after" id="after" hidden><p id="after-text"></p><div class="row"><button class="btn btn-small btn-primary" type="button" id="printed-yes">Yes, it printed</button><button class="btn btn-small" type="button" id="printed-no">No, not yet</button><span id="after-next" hidden><button class="btn btn-small" type="button" id="undo-printed">Undo</button> <a href="/return-address-labels">Now print return addresses</a></span></div></div>
+<div class="sheet-nav"><button class="pager-btn" type="button" id="prev-page" aria-label="Previous sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="page-label" aria-live="polite">Sheet 1 of 1</span><button class="pager-btn" type="button" id="next-page" aria-label="Next sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="btn btn-quiet" type="button" id="crop-btn" hidden>Show top rows only</button></div>
+<p class="sheet-hint">Labels 1–3 are already peeled on this example. Tap any label to mark it used.</p>
 </div>
 </div>
 </section>
-<div class="sticky"><span id="sticky-count"></span><button class="btn btn-primary" type="button" id="download-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</button></div>
+</div></div>
+<div class="sticky"><span id="sticky-count">Example</span><button class="btn btn-primary" type="button" id="download-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="btn-label">Download sample PDF</span></button></div>
+<div class="paper-band"><div class="wrap">
 <div class="content">
 <section class="two"><div class="prose"><h2>Wide and tall enough for extra lines</h2>
 <p>Fourteen labels per A4 sheet gives 99.1 × 38.1 mm labels in two columns of seven. The extra height compared with the 16-per-sheet layout leaves room for a department, a reference line or a longer address.</p>
 <p>It is a good match for business mail where each label carries a company name, a contact and a full postal address.</p>
 <h3>Fit guide</h3>
 <p>Five or six lines fit at around 10 pt. Centre the text if the labels are used as product or gift labels.</p><p>Text shrinks to fit, down to 7 pt. If a line still doesn't fit, Stuckwell names the label instead of cutting it off.</p><p>Checked against the published template. <a href="/how-we-check-sizes">How we check sizes</a>.</p><p class="tm">Avery is a trademark of its owner. Stuckwell isn't affiliated with or endorsed by Avery.</p></div>
-<div><h2>Other sheets</h2><ul class="sheet-links"><li><a href="/30-labels-per-sheet"><span>30 labels per sheet</span><span class="meta">US Letter · 2⅝ × 1 in · Avery® 5160</span></a></li><li><a href="/20-labels-per-sheet"><span>20 labels per sheet</span><span class="meta">US Letter · 4 × 1 in · Avery® 5161</span></a></li><li><a href="/10-labels-per-sheet"><span>10 labels per sheet</span><span class="meta">US Letter · 4 × 2 in · Avery® 5163</span></a></li><li><a href="/6-labels-per-sheet"><span>6 labels per sheet</span><span class="meta">US Letter · 4 × 3⅓ in · Avery® 5164</span></a></li><li><a href="/80-labels-per-sheet"><span>80 labels per sheet</span><span class="meta">US Letter · 1¾ × ½ in · Avery® 5167</span></a></li><li><a href="/24-labels-per-sheet-a4"><span>24 labels per sheet, A4</span><span class="meta">63.5 × 33.9 mm · Avery® L7159</span></a></li><li><a href="/21-labels-per-sheet-a4"><span>21 labels per sheet, A4</span><span class="meta">63.5 × 38.1 mm · Avery® L7160</span></a></li><li><a href="/16-labels-per-sheet-a4"><span>16 labels per sheet, A4</span><span class="meta">99.1 × 33.9 mm · Avery® L7162</span></a></li><li><a href="/8-labels-per-sheet-a4"><span>8 labels per sheet, A4</span><span class="meta">99.1 × 67.7 mm · Avery® L7165</span></a></li><li><a href="/65-labels-per-sheet-a4"><span>65 labels per sheet, A4</span><span class="meta">38.1 × 21.2 mm · Avery® L7651</span></a></li></ul></div></section>
+<div><h2>Other sheets</h2><ul class="specimen-shelf"><li><a class="specimen-card" href="/30-labels-per-sheet"><span class="specimen-sheet g-3x10" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">30 per sheet</span><span class="specimen-meta">US Letter · 2⅝ × 1 in · 5160</span></a></li><li><a class="specimen-card" href="/20-labels-per-sheet"><span class="specimen-sheet g-2x10" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">20 per sheet</span><span class="specimen-meta">US Letter · 4 × 1 in · 5161</span></a></li><li><a class="specimen-card" href="/10-labels-per-sheet"><span class="specimen-sheet g-2x5" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">10 per sheet</span><span class="specimen-meta">US Letter · 4 × 2 in · 5163</span></a></li><li><a class="specimen-card" href="/6-labels-per-sheet"><span class="specimen-sheet g-2x3" aria-hidden="true"><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">6 per sheet</span><span class="specimen-meta">US Letter · 4 × 3⅓ in · 5164</span></a></li><li><a class="specimen-card" href="/80-labels-per-sheet"><span class="specimen-sheet g-4x10" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">80 per sheet</span><span class="specimen-meta">US Letter · 1¾ × ½ in · 5167</span></a></li><li><a class="specimen-card" href="/24-labels-per-sheet-a4"><span class="specimen-sheet a4 g-3x8" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">24 per sheet, A4</span><span class="specimen-meta">63.5 × 33.9 mm · L7159</span></a></li><li><a class="specimen-card" href="/21-labels-per-sheet-a4"><span class="specimen-sheet a4 g-3x7" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">21 per sheet, A4</span><span class="specimen-meta">63.5 × 38.1 mm · L7160</span></a></li><li><a class="specimen-card" href="/16-labels-per-sheet-a4"><span class="specimen-sheet a4 g-2x8" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">16 per sheet, A4</span><span class="specimen-meta">99.1 × 33.9 mm · L7162</span></a></li><li><a class="specimen-card" href="/8-labels-per-sheet-a4"><span class="specimen-sheet a4 g-2x4" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">8 per sheet, A4</span><span class="specimen-meta">99.1 × 67.7 mm · L7165</span></a></li><li><a class="specimen-card" href="/65-labels-per-sheet-a4"><span class="specimen-sheet a4 g-5x13" aria-hidden="true"><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i class="peeled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="specimen-title">65 per sheet, A4</span><span class="specimen-meta">38.1 × 21.2 mm · L7651</span></a></li></ul></div></section>
 <section class="prose"><h2>Questions</h2><div class="faq"><details><summary>Can I add a logo?</summary><p>Not in this version. Stuckwell prints text only, so labels stay quick to make from a list.</p></details><details><summary>Can I start part-way down the sheet?</summary><p>Yes. Choose the first free label in “starting at”.</p></details></div></section>
 </div>
+</div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer"><a href="/">Label maker</a><a href="/word-label-template">Blank label templates for Word</a><a href="/printer-alignment-test">Printer alignment test</a><a href="/label-size-finder">Label size finder</a><a href="/how-we-check-sizes">How we check sizes</a><a href="/embed">Embed</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></nav>
