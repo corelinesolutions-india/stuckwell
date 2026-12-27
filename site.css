@@ -722,7 +722,7 @@ a:hover { color: #FFFFFF; }
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
-  resize: vertical;
+  resize: none;
 }
 .list-input[data-example="1"] {
   color: var(--ink-soft);
@@ -1285,10 +1285,11 @@ a:hover { color: #FFFFFF; }
 /* Editorial two-column intro + illustrated part-used specimen */
 .two {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
 }
+.two > * { min-width: 0; max-width: 100%; }
 .specimen-figure {
   margin: 0;
   display: flex;
@@ -1641,7 +1642,7 @@ body.embed .site-footer { display: none; }
     gap: 6px;
   }
   .start-cell {
-    min-height: 40px;
+    min-height: 44px;
     font-size: 0.875rem;
   }
 
